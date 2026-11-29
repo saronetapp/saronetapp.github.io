@@ -1,0 +1,18 @@
+{
+    "android": null,
+    "windows": {
+        "version": "1.0.0",
+        "code": 1,
+        "date_fa": "9 آذر 1405",
+        "published": "2026-11-30T00:48:18+03:30",
+        "size": "98 مگابایت",
+        "url": "https://github.com/saronetapp/SaroNet/releases/download/win-1.0.0/SaroNet-Setup-1.0.0.exe",
+        "mirror": "",
+        "sha256": "bc320b3b4004a68b5a3ca6af0573a8162fd432cd5a890c5f9670c5404dd74b96",
+        "notes_fa": ""
+    },
+    "history": {
+        "windows": []
+    },
+    "updated": "2026-11-30T00:48:19+03:30"
+}
