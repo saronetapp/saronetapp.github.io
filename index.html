@@ -112,7 +112,7 @@
                 <a href="#screens" class="hover:text-brand-600 transition-colors">محیط برنامه</a>
                 <a href="#guide" class="hover:text-brand-600 transition-colors">راهنمای نصب</a>
                 <a href="#faq" class="hover:text-brand-600 transition-colors">سوالات متداول</a>
-                <a href="windows/" class="flex items-center gap-1.5 bg-brand-50 text-brand-700 px-3 py-1.5 rounded-full hover:bg-brand-100 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>نسخه ویندوز</a>
+                <a href="windows/" id="nav-win" class="hidden flex items-center gap-1.5 bg-brand-50 text-brand-700 px-3 py-1.5 rounded-full hover:bg-brand-100 transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>نسخه ویندوز</a>
             </nav>
         </div>
     </header>
@@ -133,7 +133,7 @@
                                 </div>
                                 <h3 class="font-black text-xl text-slate-900">سارونت (SaroNet)</h3>
                             </div>
-                            <div class="grid grid-cols-2 gap-1 bg-slate-100 rounded-xl p-1 mb-4 text-sm font-bold" role="tablist">
+                            <div id="plat-tabs" class="hidden grid grid-cols-2 gap-1 bg-slate-100 rounded-xl p-1 mb-4 text-sm font-bold" role="tablist">
                                 <button type="button" data-plat="android" class="plat-tab flex items-center justify-center gap-2 py-2 rounded-lg bg-white text-brand-700 shadow-sm" role="tab"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>اندروید</button>
                                 <button type="button" data-plat="windows" class="plat-tab flex items-center justify-center gap-2 py-2 rounded-lg text-slate-500" role="tab"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>ویندوز</button>
                             </div>
@@ -258,11 +258,15 @@
                     <span class="font-black text-slate-800 text-sm">نسخه اندروید</span>
                     <span class="text-[10px] bg-brand-100 text-brand-700 px-2.5 py-0.5 rounded-full mt-2 font-bold">فعال و آماده</span>
                 </div>
-                <a href="windows/" id="plat-win" class="bg-white rounded-[1.5rem] p-4 shadow-sm border-2 border-brand-500 flex flex-col items-center text-center hover:-translate-y-1 transition-transform">
+                <a href="windows/" id="plat-win" class="hidden bg-white rounded-[1.5rem] p-4 shadow-sm border-2 border-brand-500 flex flex-col items-center text-center hover:-translate-y-1 transition-transform">
                     <div class="w-12 h-12 bg-brand-50 rounded-full flex items-center justify-center text-brand-600 mb-3"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></div>
                     <span class="font-black text-slate-800 text-sm">نسخه ویندوز</span>
                     <span class="text-[10px] bg-brand-100 text-brand-700 px-2.5 py-0.5 rounded-full mt-2 font-bold">فعال و آماده</span>
                 </a>
+                <div id="plat-win-soon" class="bg-white/50 rounded-[1.5rem] p-4 border border-slate-200 flex flex-col items-center text-center opacity-70">
+                    <span class="font-bold text-slate-600 text-sm mt-3">نسخه ویندوز</span>
+                    <span class="text-[10px] bg-slate-200 text-slate-600 px-2.5 py-0.5 rounded-full mt-2">به‌زودی</span>
+                </div>
                 <div class="bg-white/50 rounded-[1.5rem] p-4 border border-slate-200 flex flex-col items-center text-center opacity-70">
                     <span class="font-bold text-slate-600 text-sm mt-3">نسخه آیفون</span>
                     <span class="text-[10px] bg-slate-200 text-slate-600 px-2.5 py-0.5 rounded-full mt-2">به‌زودی</span>
@@ -366,7 +370,7 @@
                 <div class="bg-white rounded-[1.5rem] border border-slate-100 p-6 shadow-sm"><h3 class="font-bold text-slate-800 text-base mb-2">سارونت چگونه سرویسی است؟</h3><p class="text-slate-500 text-sm">سارونت بصورت اشتراک ماهیانه است.</p></div>
                 <div class="bg-white rounded-[1.5rem] border border-slate-100 p-6 shadow-sm"><h3 class="font-bold text-slate-800 text-base mb-2">میزان حجم مجاز چقدر است؟</h3><p class="text-slate-500 text-sm">ترافیک کاملا نامحدود هست.</p></div>
                 <div class="bg-white rounded-[1.5rem] border border-slate-100 p-6 shadow-sm"><h3 class="font-bold text-slate-800 text-base mb-2">نحوه ورود به چه شکل است؟</h3><p class="text-slate-500 text-sm">اشتراک ها بصورت نام کاربری و رمز عبور می‌باشند.</p></div>
-                <div class="bg-white rounded-[1.5rem] border border-slate-100 p-6 shadow-sm"><h3 class="font-bold text-slate-800 text-base mb-2">چه سیستم‌عامل‌هایی پشتیبانی می‌شوند؟</h3><p class="text-slate-500 text-sm">اندروید و ویندوز (۱۰ و ۱۱). <a href="windows/" class="text-brand-600 font-bold">دانلود نسخه ویندوز</a></p></div>
+                <div class="bg-white rounded-[1.5rem] border border-slate-100 p-6 shadow-sm"><h3 class="font-bold text-slate-800 text-base mb-2">چه سیستم‌عامل‌هایی پشتیبانی می‌شوند؟</h3><p class="text-slate-500 text-sm"><span id="faq-os">در حال حاضر فقط اندروید پشتیبانی میشود.</span></p></div>
             </div>
         </div>
     </section>
@@ -464,7 +468,9 @@
             const COMPAT = { android: 'اندروید 7 یا بالاتر', windows: 'ویندوز 10 و 11 (64 بیتی)' };
             const BTN = { android: 'دانلود آخرین نسخه سارونت', windows: 'دانلود نسخه ویندوز' };
             let data = null;
-            let plat = /Windows NT/i.test(navigator.userAgent) && !/Android|Mobile/i.test(navigator.userAgent) ? 'windows' : 'android';
+            const pcVisitor = /Windows NT/i.test(navigator.userAgent) && !/Android|Mobile/i.test(navigator.userAgent);
+            let plat = 'android';
+            let winOn = false;   // نمایش نسخه‌ی ویندوز در سایت (کلید پنل: windows_visible)
             const $ = (id) => document.getElementById(id);
             const fallback = { android: { version: $('dl-ver').textContent, date_fa: $('dl-date').textContent, size: $('dl-size').textContent, url: $('main-download-btn').href } };
             function cur(p) { return (data && data[p]) || fallback[p] || {}; }
@@ -488,10 +494,22 @@
                 const st = $('sticky-dl'); if (st && ready) st.href = r.url;
                 if (ready) downloadUrl = r.url;
             }
-            document.querySelectorAll('.plat-tab').forEach((b) => b.addEventListener('click', () => { plat = b.dataset.plat; render(); }));
+            document.querySelectorAll('.plat-tab').forEach((b) => b.addEventListener('click', () => { if (winOn) { plat = b.dataset.plat; render(); } }));
             fetch('assets/releases.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
                 .then((r) => (r.ok ? r.json() : null))
-                .then((j) => { if (j) { data = j; if (!(j.windows && j.windows.url) && plat === 'windows') plat = 'android'; } render(); })
+                .then((j) => {
+                    if (j) {
+                        data = j;
+                        winOn = j.windows_visible !== false;
+                        if (winOn) {
+                            ['nav-win', 'plat-tabs', 'plat-win'].forEach((id) => $(id).classList.remove('hidden'));
+                            $('plat-win-soon').classList.add('hidden');
+                            $('faq-os').innerHTML = 'اندروید و ویندوز (۱۰ و ۱۱). <a href="windows/" class="text-brand-600 font-bold">دانلود نسخه ویندوز</a>';
+                            if (pcVisitor && j.windows && j.windows.url) plat = 'windows';
+                        }
+                    }
+                    render();
+                })
                 .catch(render);
         })();
     </script>
