@@ -117,7 +117,7 @@
 <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-tight mt-4">سارونت برای <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-blue-500">ویندوز</span></h1>
 <p class="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">مرورگر، تلگرام دسکتاپ، بازی و همه‌ی برنامه‌ها با یک کلیک. همان اشتراک گوشی‌تان، روی کامپیوتر.</p></div>
 <div id="mob-note" class="hidden max-w-md mx-auto mb-6 bg-amber-50 border border-amber-100 text-amber-800 rounded-2xl px-4 py-3 text-sm font-bold text-center">این صفحه برای کامپیوتر است. روی گوشی <a href="../" class="underline">نسخه‌ی اندروید</a> را دانلود کنید.</div>
-<div class="flex flex-col lg:flex-row gap-10 items-center"><div class="w-full lg:w-[380px] flex justify-center order-first lg:order-last"><div class="glass-card rounded-[2rem] p-7 flex flex-col w-full max-w-[380px]">
+<div class="flex flex-col lg:flex-row gap-10 items-center"><div class="w-full lg:w-[380px] flex justify-center order-first lg:order-last"><div id="w-soon" class="glass-card rounded-[2rem] p-7 flex flex-col items-center text-center w-full max-w-[380px]"><div class="w-14 h-14 rounded-[1rem] bg-white p-1 shadow-sm border border-slate-100 mb-4"><img src="../assets/logo.png" alt="SaroNet" class="w-full h-full object-cover rounded-lg"></div><h2 class="font-black text-lg text-slate-900">نسخه‌ی ویندوز به‌زودی منتشر می‌شود</h2><p class="text-sm text-slate-500 mt-2 leading-relaxed">تا آن موقع می‌توانید نسخه‌ی اندروید را دانلود کنید.</p><a href="../" class="mt-5 w-full bg-gradient-to-r from-brand-600 to-blue-500 text-white py-3.5 rounded-xl font-black">دانلود نسخه اندروید</a></div><div id="w-card" class="hidden glass-card rounded-[2rem] p-7 flex flex-col w-full max-w-[380px]">
   <div class="flex items-center gap-3 mb-5"><div class="w-14 h-14 rounded-[1rem] bg-white p-1 shadow-sm border border-slate-100"><img src="../assets/logo.png" alt="SaroNet" class="w-full h-full object-cover rounded-lg"></div><div><h2 class="font-black text-lg text-slate-900">سارونت برای ویندوز</h2><div class="text-xs text-slate-500 mt-0.5">نصب‌کننده‌ی ‎.exe</div></div></div>
   <div class="bg-slate-50/70 rounded-xl border border-slate-100 p-4 mb-5"><ul class="space-y-3.5 text-[13px]">
     <li class="flex items-center justify-between border-b border-slate-200/60 pb-2.5"><span class="text-slate-500 font-medium">نسخه</span><span class="font-black text-slate-800 bg-white px-2 py-0.5 rounded shadow-sm border border-slate-100" id="w-ver" dir=ltr>—</span></li>
@@ -144,6 +144,9 @@
   if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) $('mob-note').classList.remove('hidden');
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function render(j) {
+    // کلید پنل: نمایش نسخه‌ی ویندوز در سایت
+    if (!j || j.windows_visible === false) return;
+    $('w-soon').classList.add('hidden'); $('w-card').classList.remove('hidden');
     const w = (j && j.windows) || {};
     $('w-ver').textContent = w.version || '—';
     $('w-date').textContent = w.date_fa || '—';
