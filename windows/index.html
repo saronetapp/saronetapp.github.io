@@ -152,9 +152,15 @@
     $('w-date').textContent = w.date_fa || '—';
     $('w-size').textContent = w.size || '—';
     const dl = $('w-dl');
-    if (w.url) { dl.href = w.url; } else { dl.removeAttribute('href'); dl.classList.add('opacity-50', 'pointer-events-none'); $('w-dl-text').textContent = 'به‌زودی منتشر می‌شود'; }
-    if (w.mirror) { const m = $('w-mirror'); m.href = w.mirror; m.classList.remove('hidden'); }
-    if (/^[a-f0-9]{64}$/.test(w.sha256 || '')) { $('w-hash').textContent = w.sha256; $('w-hash-box').classList.remove('hidden'); }
+    // کلید پنل «دکمه‌ی دانلود ویندوز در سایت»: خاموش ← دکمه غیرفعال با متن دلخواه
+    const dlOff = j.windows_download === false;
+    if (w.url && !dlOff) { dl.href = w.url; }
+    else {
+      dl.removeAttribute('href'); dl.setAttribute('aria-disabled', 'true'); dl.classList.add('opacity-60', 'pointer-events-none', 'cursor-not-allowed');
+      $('w-dl-text').textContent = dlOff ? (String(j.windows_download_text || '').trim() || 'دانلود نسخه‌ی ویندوز به‌زودی فعال می‌شود') : 'به‌زودی منتشر می‌شود';
+    }
+    if (w.mirror && !dlOff) { const m = $('w-mirror'); m.href = w.mirror; m.classList.remove('hidden'); }
+    if (/^[a-f0-9]{64}$/.test(w.sha256 || '') && !dlOff) { $('w-hash').textContent = w.sha256; $('w-hash-box').classList.remove('hidden'); }
     const list = [w].concat((j && j.history && j.history.windows) || []).filter((x) => x && x.version && (x.notes_fa || x === w));
     const seen = {}; let html = '';
     for (const x of list) {
