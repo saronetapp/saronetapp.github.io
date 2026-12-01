@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>راهنمای سارونت</title>
+<meta name="description" content="راهنمای نصب و استفاده‌ی سارونت برای اندروید و ویندوز">
+<meta name="theme-color" content="#121722">
+<style>
+@font-face{font-family:Shabnam;src:url(../assets/fonts/shabnam.ttf) format("truetype");font-display:swap}
+:root{
+  --bg:#f3f5fa; --card:#ffffff; --ink:#131823; --mut:#5d6677; --line:#e3e7ef;
+  --brand:#1450f0; --brand-soft:#e7eeff; --tip:#fff7e2; --tip-ink:#7a5300; --shot:#0f1420;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#121722; --card:#1b2130; --ink:#eef1f7; --mut:#98a2b5; --line:#2a3244;
+  --brand:#4f7dff; --brand-soft:#1d2a4d; --tip:#2b2414; --tip-ink:#f1cf7a; --shot:#0b0f18;
+}}
+:root[data-theme=dark]{
+  --bg:#121722; --card:#1b2130; --ink:#eef1f7; --mut:#98a2b5; --line:#2a3244;
+  --brand:#4f7dff; --brand-soft:#1d2a4d; --tip:#2b2414; --tip-ink:#f1cf7a; --shot:#0b0f18;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.95 Shabnam,Tahoma,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px 40px}
+
+/* سربرگ چسبان با انتخاب دستگاه */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.brand img{width:34px;height:34px;border-radius:9px;background:#fff}
+.brand b{font-size:16px}.brand span{color:var(--mut);font-size:13px;margin-inline-start:auto}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{all:unset;cursor:pointer;text-align:center;padding:9px 6px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--mut)}
+.seg button[aria-selected=true]{background:var(--brand);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+h1{font-size:22px;line-height:1.6;margin:22px 0 2px}
+.lead{color:var(--mut);margin:0 0 18px;font-size:14px}
+
+/* قدم‌ها: خط زمانی با شماره‌ی واقعی */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.step{position:relative;padding:0 52px 26px 0}
+.step::before{counter-increment:s;content:counter(s,persian);position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;font-weight:800;font-size:16px;color:var(--brand);background:var(--brand-soft);border:2px solid var(--brand)}
+.step::after{content:"";position:absolute;right:17px;top:42px;bottom:4px;width:2px;background:var(--line)}
+.step:last-child::after{display:none}
+.step h2{font-size:17.5px;margin:3px 0 6px;line-height:1.7}
+.step p{margin:0 0 10px}
+.step ul,.step ol{margin:4px 0 12px;padding:0;list-style:none}
+.step li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:7px;font-size:14.5px;line-height:1.85}
+.step li strong{display:block;font-size:14.5px;color:var(--ink)}
+.step li .d{color:var(--mut)}
+.tip{background:var(--tip);color:var(--tip-ink);border-radius:12px;padding:10px 13px;font-size:14px;margin:4px 0 12px}
+
+/* تصویرها: قاب گوشی / لپ‌تاپ؛ لمس = بزرگ */
+figure{margin:6px 0 14px}
+.shot{display:block;margin:0 auto;background:var(--shot);border-radius:22px;padding:7px;box-shadow:0 10px 26px -14px rgba(10,20,50,.45);cursor:zoom-in}
+.shot img{display:block;width:100%;border-radius:16px}
+.phone .shot{max-width:250px}
+.pc .shot{border-radius:12px;padding:6px}.pc .shot img{border-radius:7px}
+figcaption{text-align:center;color:var(--mut);font-size:12.5px;margin-top:6px}
+
+.foot{margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;color:var(--mut);text-align:center}
+.zoom{position:fixed;inset:0;z-index:20;background:rgba(5,8,15,.92);display:none;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}
+.zoom.on{display:flex}.zoom img{max-width:100%;max-height:100%;border-radius:10px}
+.empty{color:var(--mut);text-align:center;padding:40px 0}
+@media (prefers-reduced-motion:no-preference){.zoom.on img{animation:z .18s ease-out}@keyframes z{from{transform:scale(.94);opacity:.6}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="../assets/logo.png" alt="" onerror="this.style.display='none'"><b>راهنمای سارونت</b><span id="upd"></span></div>
+    <div class="seg" role="tablist" aria-label="دستگاه">
+      <button role="tab" id="t-android" aria-selected="true" data-p="android">📱 اندروید</button>
+      <button role="tab" id="t-windows" aria-selected="false" data-p="windows">💻 ویندوز</button>
+    </div>
+  </header>
+  <main id="doc" aria-live="polite"><p class="empty">در حال بارگذاری…</p></main>
+  <div class="foot">سؤال دیگری دارید؟ در ربات «📞 پشتیبانی» را بزنید.</div>
+</div>
+<div class="zoom" id="zoom" role="dialog" aria-label="تصویر بزرگ"><img alt=""></div>
+
+<script>
+(function () {
+  // تم تلگرام (Mini App): رنگ روشن/تیره از پارامترهای خود تلگرام، بدون نیاز به اسکریپت بیرونی
+  try {
+    const h = decodeURIComponent(location.hash || '');
+    const m = h.match(/tgWebAppThemeParams=(\{[^&]*\})/);
+    if (m) { const t = JSON.parse(m[1]); const bg = t.bg_color || ''; if (bg) { const n = parseInt(bg.slice(1), 16); const lum = ((n >> 16) & 255) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114; document.documentElement.dataset.theme = lum < 128 ? 'dark' : 'light'; } }
+    if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
+  } catch (_) {}
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // قالب ساده‌ی پنل: **پررنگ** و [متن](https://لینک)
+  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, a, u) => '<a href="' + u + '" target="_blank" rel="noopener">' + a + '</a>');
+  const item = (s) => { const m = s.match(/^\*\*(.+?)\*\*\s*(.*)$/); return m ? '<strong>' + inline(m[1]).replace(/[:：]\s*$/, '') + '</strong><span class="d">' + inline(m[2]) + '</span>' : inline(s); };
+
+  function render(text, plat) {
+    const lines = String(text || '').replace(/\r/g, '').split('\n');
+    let html = '', open = false, list = null, para = [];
+    const flushP = () => { if (para.length) { html += '<p>' + inline(para.join(' ')) + '</p>'; para = []; } };
+    const flushL = () => { if (list) { html += '</' + list + '>'; list = null; } };
+    const closeStep = () => { flushP(); flushL(); if (open) { html += '</li>'; open = false; } };
+    let intro = '';
+    for (const raw of lines) {
+      const l = raw.trim();
+      if (!l) { flushP(); flushL(); continue; }
+      let m;
+      if ((m = l.match(/^##\s+(.+)$/))) { closeStep(); html += '<li class="step"><h2>' + inline(m[1].replace(/^[\d۰-۹]+[.)]\s*/, '')) + '</h2>'; open = true; continue; }
+      if (!open) { intro += (intro ? ' ' : '') + l; continue; }
+      if ((m = l.match(/^###\s+(.+)$/))) { flushP(); flushL(); html += '<h3>' + inline(m[1]) + '</h3>'; continue; }
+      if ((m = l.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/))) { flushP(); flushL(); html += '<figure class="' + (plat === 'windows' ? 'pc' : 'phone') + '"><span class="shot" tabindex="0" role="button" aria-label="بزرگ کردن تصویر"><img loading="lazy" src="' + esc(m[2]) + '" alt="' + esc(m[1]) + '"></span>' + (m[1] ? '<figcaption>' + esc(m[1]) + '</figcaption>' : '') + '</figure>'; continue; }
+      if ((m = l.match(/^>\s*(.+)$/))) { flushP(); flushL(); html += '<div class="tip">' + inline(m[1]) + '</div>'; continue; }
+      if ((m = l.match(/^(?:[-•]|\d+[.)]|[۰-۹]+[.)])\s+(.+)$/))) { flushP(); const t = /^[-•]/.test(l) ? 'ul' : 'ol'; if (list !== t) { flushL(); html += '<' + t + '>'; list = t; } html += '<li>' + item(m[1]) + '</li>'; continue; }
+      flushL(); para.push(l);
+    }
+    closeStep();
+    return { intro, steps: html };
+  }
+
+  let DATA = null, PLAT = 'android';
+  const doc = document.getElementById('doc');
+  function show(p) {
+    PLAT = p === 'windows' ? 'windows' : 'android';
+    document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.p === PLAT)));
+    try { history.replaceState(null, '', '?p=' + PLAT + location.hash); } catch (_) {}
+    const g = DATA && DATA[PLAT];
+    if (!g || !g.text) { doc.innerHTML = '<p class="empty">این راهنما هنوز منتشر نشده است.</p>'; return; }
+    const r = render(g.text, PLAT);
+    doc.innerHTML = '<h1>' + esc(g.title || '') + '</h1>' + (r.intro ? '<p class="lead">' + inline(r.intro) + '</p>' : '<p class="lead">قدم‌به‌قدم، از نصب تا اتصال</p>') + '<ol class="steps">' + r.steps + '</ol>';
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => show(b.dataset.p)));
+
+  const zoom = document.getElementById('zoom');
+  doc.addEventListener('click', (e) => { const s = e.target.closest('.shot'); if (s) { zoom.querySelector('img').src = s.querySelector('img').src; zoom.classList.add('on'); } });
+  doc.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('shot')) { e.preventDefault(); e.target.click(); } });
+  zoom.addEventListener('click', () => zoom.classList.remove('on'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zoom.classList.remove('on'); });
+
+  const q = new URLSearchParams(location.search).get('p');
+  fetch('../assets/guides.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => { DATA = j; show(q || 'android'); })
+    .catch(() => { DATA = null; show(q || 'android'); });
+})();
+</script>
+</body>
+</html>
