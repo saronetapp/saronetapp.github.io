@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سوالات متداول سارونت</title>
+<meta name="theme-color" content="#121722">
+<style>
+@font-face{font-family:IRANSans;font-weight:400;font-display:swap;src:url(../assets/fonts/IRANSans/IRANSansWeb.woff2) format("woff2"),url(../assets/fonts/IRANSans/IRANSansWeb.woff) format("woff")}
+@font-face{font-family:IRANSans;font-weight:500;font-display:swap;src:url(../assets/fonts/IRANSans/IRANSansWeb_Medium.woff2) format("woff2"),url(../assets/fonts/IRANSans/IRANSansWeb_Medium.woff) format("woff")}
+@font-face{font-family:IRANSans;font-weight:700;font-display:swap;src:url(../assets/fonts/IRANSans/IRANSansWeb_Bold.woff2) format("woff2"),url(../assets/fonts/IRANSans/IRANSansWeb_Bold.woff) format("woff")}
+:root{--bg:#f3f5fa;--card:#fff;--ink:#131823;--mut:#5d6677;--line:#e3e7ef;--brand:#1450f0;--brand-soft:#e7eeff;--gold:#9a6a00;--gold-soft:#fff4d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121722;--card:#1b2130;--ink:#eef1f7;--mut:#98a2b5;--line:#2a3244;--brand:#4f7dff;--brand-soft:#1d2a4d;--gold:#f1cf7a;--gold-soft:#2b2414}}
+:root[data-theme=dark]{--bg:#121722;--card:#1b2130;--ink:#eef1f7;--mut:#98a2b5;--line:#2a3244;--brand:#4f7dff;--brand-soft:#1d2a4d;--gold:#f1cf7a;--gold-soft:#2b2414}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.95 IRANSans,Tahoma,sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px 36px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;border-radius:9px;background:#fff}
+.brand b{font-size:16px;font-weight:700}
+h2{font-size:15px;font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+h2 .n{font-weight:500;font-size:12.5px;color:var(--mut)}
+.rs h2{color:var(--gold)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+details[open]{border-color:var(--brand)}
+.rs details[open]{border-color:var(--gold)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:12px 13px;font-weight:500;font-size:14.5px;line-height:1.8}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;border-radius:14px}
+.num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--brand);background:var(--brand-soft)}
+.rs .num{color:var(--gold);background:var(--gold-soft)}
+.q{flex:1}
+.chev{flex:none;width:18px;height:18px;color:var(--mut);transition:transform .18s}
+details[open] .chev{transform:rotate(180deg)}
+.a{padding:0 13px 13px 52px;color:var(--mut);font-size:14px}
+.a p{margin:0 0 6px}.a p:last-child{margin:0}
+.a strong{color:var(--ink);font-weight:700}
+.foot{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;font-size:13.5px;color:var(--mut);text-align:center}
+.empty{color:var(--mut);text-align:center;padding:40px 0}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand"><img src="../assets/logo.png" alt="" onerror="this.style.display='none'"><b>سوالات متداول سارونت</b></div></header>
+  <main id="doc" aria-live="polite"><p class="empty">در حال بارگذاری…</p></main>
+  <div class="foot">جواب سؤالتان نبود؟ در ربات «📞 پشتیبانی» را بزنید.</div>
+</div>
+<script>
+(function () {
+  try {
+    const h = decodeURIComponent(location.hash || ''); const m = h.match(/tgWebAppThemeParams=(\{[^&]*\})/);
+    if (m) { const t = JSON.parse(m[1]); const bg = t.bg_color || ''; if (bg) { const n = parseInt(bg.slice(1), 16); document.documentElement.dataset.theme = (((n >> 16) & 255) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114) < 128 ? 'dark' : 'light'; } }
+  } catch (_) {}
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, a, u) => '<a href="' + u + '" target="_blank" rel="noopener">' + a + '</a>');
+  const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const chev = '<svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>';
+  // قالب: «## سؤال» و زیرش جواب (خط خالی = پاراگراف جدید)
+  function parse(text) {
+    const out = []; let cur = null;
+    for (const raw of String(text || '').replace(/\r/g, '').split('\n')) {
+      const l = raw.trim(); const m = l.match(/^##\s+(.+)$/);
+      if (m) { cur = { q: m[1].replace(/^[\d۰-۹]+[.)]\s*/, ''), a: [[]] }; out.push(cur); continue; }
+      if (!cur) continue;
+      if (!l) { if (cur.a[cur.a.length - 1].length) cur.a.push([]); continue; }
+      cur.a[cur.a.length - 1].push(l);
+    }
+    return out;
+  }
+  function section(title, items, cls) {
+    if (!items.length) return '';
+    return '<section class="' + cls + '"><h2>' + esc(title) + '<span class="n">' + fa(items.length) + ' سؤال</span></h2>' + items.map((it, i) =>
+      '<details><summary><span class="num">' + fa(i + 1) + '</span><span class="q">' + inline(it.q) + '</span>' + chev + '</summary><div class="a">' +
+      it.a.filter((p) => p.length).map((p) => '<p>' + inline(p.join(' ')) + '</p>').join('') + '</div></details>').join('') + '</section>';
+  }
+  const reseller = new URLSearchParams(location.search).get('r') === '1';
+  const doc = document.getElementById('doc');
+  function show(d) {
+    if (!d || !d.users) { doc.innerHTML = '<p class="empty">سوالات متداول هنوز منتشر نشده است.</p>'; return; }
+    doc.innerHTML = section('💡 سوالات کاربران', parse(d.users), 'us') + (reseller ? section('💼 سوالات نمایندگی', parse(d.reseller), 'rs') : '');
+  }
+  fetch('../assets/faq.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null)).then(show).catch(() => show(null));
+})();
+</script>
+</body>
+</html>
