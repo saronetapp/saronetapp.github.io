@@ -8,13 +8,14 @@
         "size": "98 مگابایت",
         "url": "https://github.com/saronetapp/SaroNet/releases/download/win-1.0.0/SaroNet-Setup-1.0.0.exe",
         "mirror": "",
-        "sha256": "bc320b3b4004a68b5a3ca6af0573a8162fd432cd5a890c5f9670c5404dd74b96",
-        "notes_fa": ""
+        "sha256": "d44345acd29dcbb6a9ef81daff0016e6c32826c3b570a79dbb2b10413138a6c4",
+        "notes_fa": "",
+        "replaced": "2026-12-01T13:32:33+03:30"
     },
     "history": {
         "windows": []
     },
-    "updated": "2026-12-01T13:22:13+03:30",
+    "updated": "2026-12-01T13:32:33+03:30",
     "windows_visible": true,
     "windows_download": false,
     "windows_download_text": ""
