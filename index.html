@@ -486,10 +486,13 @@
                 $('dl-size').textContent = r.size || '—';
                 $('dl-compat').textContent = COMPAT[plat];
                 const btn = $('main-download-btn');
-                const ready = !!r.url;
+                // کلید پنل «دکمه‌ی دانلود ویندوز در سایت»: خاموش ← دکمه غیرفعال با متن دلخواه
+                const winOff = plat === 'windows' && data && data.windows_download === false;
+                const ready = !!r.url && !winOff;
                 btn.href = ready ? r.url : '#';
                 btn.classList.toggle('opacity-50', !ready); btn.classList.toggle('pointer-events-none', !ready);
-                $('dl-btn-text').textContent = ready ? BTN[plat] : 'به‌زودی منتشر می‌شود';
+                if (!ready) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled');
+                $('dl-btn-text').textContent = ready ? BTN[plat] : (winOff ? (String(data.windows_download_text || '').trim() || 'دانلود نسخه‌ی ویندوز به‌زودی فعال می‌شود') : 'به‌زودی منتشر می‌شود');
                 $('dl-win-extra').classList.toggle('hidden', plat !== 'windows');
                 const st = $('sticky-dl'); if (st && ready) st.href = r.url;
                 if (ready) downloadUrl = r.url;
@@ -505,7 +508,7 @@
                             ['nav-win', 'plat-tabs', 'plat-win'].forEach((id) => $(id).classList.remove('hidden'));
                             $('plat-win-soon').classList.add('hidden');
                             $('faq-os').innerHTML = 'اندروید و ویندوز (۱۰ و ۱۱). <a href="windows/" class="text-brand-600 font-bold">دانلود نسخه ویندوز</a>';
-                            if (pcVisitor && j.windows && j.windows.url) plat = 'windows';
+                            if (pcVisitor && j.windows && j.windows.url && j.windows_download !== false) plat = 'windows';
                         }
                     }
                     render();
