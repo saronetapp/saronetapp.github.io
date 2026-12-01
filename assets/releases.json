@@ -14,6 +14,8 @@
     "history": {
         "windows": []
     },
-    "updated": "2026-12-01T13:22:10+03:30",
-    "windows_visible": true
+    "updated": "2026-12-01T13:22:13+03:30",
+    "windows_visible": true,
+    "windows_download": false,
+    "windows_download_text": ""
 }
