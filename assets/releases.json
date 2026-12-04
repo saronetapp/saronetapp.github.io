@@ -1,10 +1,31 @@
 {
-    "android": null,
-    "windows": null,
-    "history": {
-        "windows": []
+    "android": {
+        "version": "2.1.3",
+        "code": 0,
+        "date_fa": "19 آبان 1405",
+        "published": "2026-11-10T22:49:50+03:30",
+        "size": "35 مگابایت",
+        "url": "https://github.com/saronetapp/SaroNet/releases/download/2.1.3/SaroNet_2.1.3.apk",
+        "mirror": "",
+        "sha256": "",
+        "notes_fa": "* fix bug"
     },
-    "updated": "2026-12-05T00:15:07+03:30",
+    "windows": {
+        "version": "1.0.0",
+        "code": 0,
+        "date_fa": "14 آذر 1405",
+        "published": "2026-12-05T00:08:38+03:30",
+        "size": "98 مگابایت",
+        "url": "https://github.com/saronetapp/SaroNet/releases/download/win-1.0.0/SaroNet-Setup-1.0.0.exe",
+        "mirror": "",
+        "sha256": "22dc4dc6c79ed21aacd3de17053813a536f70e85ce2d71e9f46509668de22bbe",
+        "notes_fa": ""
+    },
+    "history": {
+        "windows": [],
+        "android": []
+    },
+    "updated": "2026-12-05T00:29:29+03:30",
     "windows_visible": true,
     "windows_download": true,
     "windows_download_text": ""
