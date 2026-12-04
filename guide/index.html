@@ -97,7 +97,7 @@ figcaption{text-align:center;color:var(--mut);font-size:12.5px;margin-top:6px}
 
   // تصویرهای راهنمای خود سایت: نسخه‌ی WebP (کم‌حجم)؛ اگر نبود، همان JPG
 
-  const webp = (u) => (/^https:\/\/saronetapp\.github\.io\/assets\/guide\/[\w-]+\.jpg$/.test(u) ? u.replace(/\.jpg$/, '.webp') : u);
+  const webp = (u) => (/^https:\/\/saronetapp\.github\.io\/assets\/guide\/[\w-]+\.jpg$/.test(u) ? u.replace(/\.jpg$/, '.webp') + '?v=20261205' : u);
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // قالب ساده‌ی پنل: **پررنگ** و [متن](https://لینک)
