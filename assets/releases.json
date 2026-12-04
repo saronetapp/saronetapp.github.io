@@ -25,8 +25,8 @@
         "windows": [],
         "android": []
     },
-    "updated": "2026-12-05T00:29:29+03:30",
+    "updated": "2026-12-05T00:31:06+03:30",
     "windows_visible": true,
-    "windows_download": true,
+    "windows_download": false,
     "windows_download_text": ""
 }
