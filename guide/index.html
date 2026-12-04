@@ -95,6 +95,10 @@ figcaption{text-align:center;color:var(--mut);font-size:12.5px;margin-top:6px}
     if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
   } catch (_) {}
 
+  // تصویرهای راهنمای خود سایت: نسخه‌ی WebP (کم‌حجم)؛ اگر نبود، همان JPG
+
+  const webp = (u) => (/^https:\/\/saronetapp\.github\.io\/assets\/guide\/[\w-]+\.jpg$/.test(u) ? u.replace(/\.jpg$/, '.webp') : u);
+
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // قالب ساده‌ی پنل: **پررنگ** و [متن](https://لینک)
   const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, a, u) => '<a href="' + u + '" target="_blank" rel="noopener">' + a + '</a>');
@@ -114,7 +118,7 @@ figcaption{text-align:center;color:var(--mut);font-size:12.5px;margin-top:6px}
       if ((m = l.match(/^##\s+(.+)$/))) { closeStep(); html += '<li class="step"><h2>' + inline(m[1].replace(/^[\d۰-۹]+[.)]\s*/, '')) + '</h2>'; open = true; continue; }
       if (!open) { intro += (intro ? ' ' : '') + l; continue; }
       if ((m = l.match(/^###\s+(.+)$/))) { flushP(); flushL(); html += '<h3>' + inline(m[1]) + '</h3>'; continue; }
-      if ((m = l.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/))) { flushP(); flushL(); html += '<figure class="' + (plat === 'windows' ? 'pc' : 'phone') + '"><span class="shot" tabindex="0" role="button" aria-label="بزرگ کردن تصویر"><img loading="lazy" src="' + esc(m[2]) + '" alt="' + esc(m[1]) + '"></span>' + (m[1] ? '<figcaption>' + esc(m[1]) + '</figcaption>' : '') + '</figure>'; continue; }
+      if ((m = l.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/))) { flushP(); flushL(); html += '<figure class="' + (plat === 'windows' ? 'pc' : 'phone') + '"><span class="shot" tabindex="0" role="button" aria-label="بزرگ کردن تصویر"><img loading="lazy" decoding="async" src="' + esc(webp(m[2])) + '"' + (webp(m[2]) !== m[2] ? ' data-fb="' + esc(m[2]) + '" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute(\'data-fb\')}"' : '') + ' alt="' + esc(m[1]) + '"></span>' + (m[1] ? '<figcaption>' + esc(m[1]) + '</figcaption>' : '') + '</figure>'; continue; }
       if ((m = l.match(/^>\s*(.+)$/))) { flushP(); flushL(); html += '<div class="tip">' + inline(m[1]) + '</div>'; continue; }
       if ((m = l.match(/^(?:[-•]|\d+[.)]|[۰-۹]+[.)])\s+(.+)$/))) { flushP(); const t = /^[-•]/.test(l) ? 'ul' : 'ol'; if (list !== t) { flushL(); html += '<' + t + '>'; list = t; } html += '<li>' + item(m[1]) + '</li>'; continue; }
       flushL(); para.push(l);
