@@ -10,22 +10,12 @@
         "sha256": "",
         "notes_fa": "* fix bug"
     },
-    "windows": {
-        "version": "1.0.1",
-        "code": 0,
-        "date_fa": "14 آذر 1405",
-        "published": "2026-12-05T17:42:40Z",
-        "size": "98 مگابایت",
-        "url": "https://github.com/saronetapp/SaroNet/releases/download/win-1.0.1/SaroNet-Setup-1.0.1.exe",
-        "mirror": "",
-        "sha256": "248ccaca1fa02c01bf4dd32b1c52caeea2715d7068d2abc3a20900dd30fb4e03",
-        "notes_fa": ""
-    },
+    "windows": null,
     "history": {
         "windows": [],
         "android": []
     },
-    "updated": "2026-12-05T21:19:18+03:30",
+    "updated": "2026-12-05T21:19:28+03:30",
     "windows_visible": true,
     "windows_download": false,
     "windows_download_text": ""
