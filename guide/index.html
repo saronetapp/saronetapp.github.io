@@ -36,6 +36,8 @@ a{color:var(--brand)}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
 .seg button{all:unset;cursor:pointer;text-align:center;padding:9px 6px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--mut)}
 .seg button[aria-selected=true]{background:var(--brand);color:#fff}
+.seg[hidden]{display:none}
+#segV2{grid-template-columns:repeat(4,1fr)}#segV2 button{font-size:13.5px;padding:9px 2px}
 .seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
 h1{font-size:22px;line-height:1.6;margin:22px 0 2px}
@@ -74,10 +76,16 @@ figcaption{text-align:center;color:var(--mut);font-size:12.5px;margin-top:6px}
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><img src="../assets/logo.png" alt="" onerror="this.style.display='none'"><b>راهنمای سارونت</b><span id="upd"></span></div>
-    <div class="seg" role="tablist" aria-label="دستگاه">
+    <div class="brand"><img src="../assets/logo.png" alt="" onerror="this.style.display='none'"><b id="brandT">راهنمای سارونت</b><span id="upd"></span></div>
+    <div class="seg" role="tablist" aria-label="دستگاه" id="segApp">
       <button role="tab" id="t-android" aria-selected="true" data-p="android">📱 اندروید</button>
       <button role="tab" id="t-windows" aria-selected="false" data-p="windows">💻 ویندوز</button>
+    </div>
+    <div class="seg" role="tablist" aria-label="دستگاه" id="segV2" hidden>
+      <button role="tab" aria-selected="false" data-p="v2android">📱 اندروید</button>
+      <button role="tab" aria-selected="false" data-p="v2ios">🍏 آیفون</button>
+      <button role="tab" aria-selected="false" data-p="v2windows">💻 ویندوز</button>
+      <button role="tab" aria-selected="false" data-p="v2mac">🍎 مک</button>
     </div>
   </header>
   <main id="doc" aria-live="polite"><p class="empty">در حال بارگذاری…</p></main>
@@ -118,7 +126,7 @@ figcaption{text-align:center;color:var(--mut);font-size:12.5px;margin-top:6px}
       if ((m = l.match(/^##\s+(.+)$/))) { closeStep(); html += '<li class="step"><h2>' + inline(m[1].replace(/^[\d۰-۹]+[.)]\s*/, '')) + '</h2>'; open = true; continue; }
       if (!open) { intro += (intro ? ' ' : '') + l; continue; }
       if ((m = l.match(/^###\s+(.+)$/))) { flushP(); flushL(); html += '<h3>' + inline(m[1]) + '</h3>'; continue; }
-      if ((m = l.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/))) { flushP(); flushL(); html += '<figure class="' + (plat === 'windows' ? 'pc' : 'phone') + '"><span class="shot" tabindex="0" role="button" aria-label="بزرگ کردن تصویر"><img loading="lazy" decoding="async" src="' + esc(webp(m[2])) + '"' + (webp(m[2]) !== m[2] ? ' data-fb="' + esc(m[2]) + '" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute(\'data-fb\')}"' : '') + ' alt="' + esc(m[1]) + '"></span>' + (m[1] ? '<figcaption>' + esc(m[1]) + '</figcaption>' : '') + '</figure>'; continue; }
+      if ((m = l.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/))) { flushP(); flushL(); html += '<figure class="' + (/windows|mac/.test(plat) ? 'pc' : 'phone') + '"><span class="shot" tabindex="0" role="button" aria-label="بزرگ کردن تصویر"><img loading="lazy" decoding="async" src="' + esc(webp(m[2])) + '"' + (webp(m[2]) !== m[2] ? ' data-fb="' + esc(m[2]) + '" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute(\'data-fb\')}"' : '') + ' alt="' + esc(m[1]) + '"></span>' + (m[1] ? '<figcaption>' + esc(m[1]) + '</figcaption>' : '') + '</figure>'; continue; }
       if ((m = l.match(/^>\s*(.+)$/))) { flushP(); flushL(); html += '<div class="tip">' + inline(m[1]) + '</div>'; continue; }
       if ((m = l.match(/^(?:[-•]|\d+[.)]|[۰-۹]+[.)])\s+(.+)$/))) { flushP(); const t = /^[-•]/.test(l) ? 'ul' : 'ol'; if (list !== t) { flushL(); html += '<' + t + '>'; list = t; } html += '<li>' + item(m[1]) + '</li>'; continue; }
       flushL(); para.push(l);
@@ -130,7 +138,13 @@ figcaption{text-align:center;color:var(--mut);font-size:12.5px;margin-top:6px}
   let DATA = null, PLAT = 'android';
   const doc = document.getElementById('doc');
   function show(p) {
-    PLAT = p === 'windows' ? 'windows' : 'android';
+    const ALL = ['android', 'windows', 'v2android', 'v2ios', 'v2windows', 'v2mac'];
+    PLAT = ALL.indexOf(p) >= 0 ? p : 'android';
+    // کانفیگ v2ray: تب‌های جدا و عنوان جدا
+    const v2 = PLAT.indexOf('v2') === 0;
+    document.getElementById('segApp').hidden = v2;
+    document.getElementById('segV2').hidden = !v2;
+    document.getElementById('brandT').textContent = v2 ? 'راهنمای کانفیگ v2ray' : 'راهنمای سارونت';
     document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.p === PLAT)));
     try { history.replaceState(null, '', '?p=' + PLAT + location.hash); } catch (_) {}
     const g = DATA && DATA[PLAT];
