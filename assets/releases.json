@@ -11,19 +11,31 @@
         "notes_fa": ""
     },
     "windows": {
-        "version": "1.0.0",
-        "code": 0,
-        "date_fa": "14 آذر 1405",
-        "published": "2026-12-05T21:30:24+03:30",
+        "version": "1.0.1",
+        "code": 4,
+        "date_fa": "9 دی 1405",
+        "published": "2026-12-30T00:28:53+03:30",
         "size": "98 مگابایت",
-        "url": "https://github.com/saronetapp/SaroNet/releases/download/win-1.0.0/SaroNet-Setup-1.0.0.exe",
+        "url": "https://github.com/saronetapp/SaroNet/releases/download/win-1.0.1/SaroNet-Setup-1.0.1.exe",
         "mirror": "",
-        "sha256": "561b2f52bb85743dc52976f9babf21d587bde1347f8ef0540f8bf0c801c9f7ef",
-        "notes_fa": "",
-        "replaced": "2026-12-14T20:56:41+03:30"
+        "sha256": "d3a2e9f0e2e92608626cedcd243f1a880a5427fe6d501eb9da765eede5bd23af",
+        "notes_fa": ""
     },
     "history": {
-        "windows": [],
+        "windows": [
+            {
+                "version": "1.0.0",
+                "code": 0,
+                "date_fa": "14 آذر 1405",
+                "published": "2026-12-05T21:30:24+03:30",
+                "size": "98 مگابایت",
+                "url": "https://github.com/saronetapp/SaroNet/releases/download/win-1.0.0/SaroNet-Setup-1.0.0.exe",
+                "mirror": "",
+                "sha256": "561b2f52bb85743dc52976f9babf21d587bde1347f8ef0540f8bf0c801c9f7ef",
+                "notes_fa": "",
+                "replaced": "2026-12-14T20:56:41+03:30"
+            }
+        ],
         "android": [
             {
                 "version": "2.1.3",
@@ -38,7 +50,7 @@
             }
         ]
     },
-    "updated": "2026-12-28T16:16:18+03:30",
+    "updated": "2026-12-30T00:28:53+03:30",
     "windows_visible": true,
     "windows_download": true,
     "windows_download_text": ""
